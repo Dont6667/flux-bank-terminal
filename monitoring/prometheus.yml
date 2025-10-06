@@ -1,0 +1,48 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['api-gateway:8080']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s
+
+  - job_name: 'account-service'
+    static_configs:
+      - targets: ['account-service:8081']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s
+
+  - job_name: 'transaction-service'
+    static_configs:
+      - targets: ['transaction-service:8082']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s
+
+  - job_name: 'card-service'
+    static_configs:
+      - targets: ['card-service:8083']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s
+
+  - job_name: 'product-service'
+    static_configs:
+      - targets: ['product-service:8085']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s
+
+  - job_name: 'banking-terminal'
+    static_configs:
+      - targets: ['banking-terminal:8084']
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 5s

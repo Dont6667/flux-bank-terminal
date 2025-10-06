@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flux Банк Терминал</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <h1>Flux Банк Терминал</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="showHelp()">
+                        <i class="fas fa-question-circle"></i>
+                        Помощь
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-container">
+                    <div class="welcome-card">
+                        <div class="welcome-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h2>Добро пожаловать в Flux Банк</h2>
+                        <p>Выберите операцию для продолжения</p>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-large" onclick="showCardAuth()">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Вставить карту
+                            </button>
+                            <button class="btn btn-secondary btn-large" onclick="showCardRegistration()">
+                                <i class="fas fa-user-plus"></i>
+                                Регистрация новой карты
+                            </button>
+                            <button class="btn btn-secondary btn-large" onclick="showShop()">
+                                <i class="fas fa-shopping-cart"></i>
+                                Магазин
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Authentication Screen -->
+            <div id="card-auth-screen" class="screen">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <h2>Аутентификация карты</h2>
+                            <button class="btn btn-ghost" onclick="showWelcome()">
+                                <i class="fas fa-arrow-left"></i>
+                                Назад
+                            </button>
+                        </div>
+                        
+                        <form id="card-auth-form" class="auth-form">
+                            <div class="form-group">
+                                <label for="card-number">Номер карты</label>
+                                <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="pin-code">PIN код</label>
+                                <input type="password" id="pin-code" placeholder="••••" maxlength="4">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-unlock"></i>
+                                Войти
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Menu Screen -->
+            <div id="main-menu-screen" class="screen">
+                <div class="menu-container">
+                    <div class="menu-card">
+                        <div class="menu-header">
+                            <h2>Главное меню</h2>
+                            <div class="user-info">
+                                <span id="user-card-number"></span>
+                                <button class="btn btn-ghost btn-sm" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Выйти
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="balance-info">
+                            <div class="balance-card">
+                                <div class="balance-label">Баланс счета</div>
+                                <div class="balance-amount" id="account-balance">0 ₽</div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-actions">
+                            <button class="menu-btn" onclick="checkBalance()">
+                                <i class="fas fa-wallet"></i>
+                                <span>Проверить баланс</span>
+                            </button>
+                            
+                            <button class="menu-btn" onclick="showWithdraw()">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>Снять наличные</span>
+                            </button>
+                            
+                            <button class="menu-btn" onclick="showDeposit()">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>Пополнить счет</span>
+                            </button>
+                            
+                            <button class="menu-btn" onclick="showTransfer()">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>Перевести деньги</span>
+                            </button>
+                            
+                            <button class="menu-btn" onclick="showShop()">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Магазин</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Registration Screen -->
+            <div id="card-registration-screen" class="screen">
+                <div class="registration-container">
+                    <div class="registration-card">
+                        <div class="registration-header">
+                            <h2>Регистрация новой карты</h2>
+                            <button class="btn btn-ghost" onclick="showWelcome()">
+                                <i class="fas fa-arrow-left"></i>
+                                Назад
+                            </button>
+                        </div>
+                        
+                        <form id="card-registration-form" class="registration-form">
+                            <div class="form-group">
+                                <label for="full-name">ФИО</label>
+                                <input type="text" id="full-name" placeholder="Иванов Иван Иванович" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone-number">Номер телефона</label>
+                                <input type="tel" id="phone-number" placeholder="+7 (999) 123-45-67" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="account-type">Тип счета</label>
+                                <select id="account-type" required>
+                                    <option value="">Выберите тип счета</option>
+                                    <option value="CHECKING">Расчетный счет</option>
+                                    <option value="SAVINGS">Сберегательный счет</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="initial-balance">Начальный баланс</label>
+                                <input type="number" id="initial-balance" placeholder="1000" min="0" step="0.01" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-user-plus"></i>
+                                Зарегистрировать карту
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shop Screen -->
+            <div id="shop-screen" class="screen">
+                <div class="shop-container">
+                    <div class="shop-card">
+                        <div class="shop-header">
+                            <h2>Магазин</h2>
+                            <button class="btn btn-ghost" onclick="showWelcome()">
+                                <i class="fas fa-arrow-left"></i>
+                                Назад
+                            </button>
+                        </div>
+                        
+                        <div class="products-grid" id="products-grid">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operation Screens -->
+            <div id="withdraw-screen" class="screen">
+                <div class="operation-container">
+                    <div class="operation-card">
+                        <div class="operation-header">
+                            <h2>Снятие наличных</h2>
+                            <button class="btn btn-ghost" onclick="showMainMenu()">
+                                <i class="fas fa-arrow-left"></i>
+                                Назад
+                            </button>
+                        </div>
+                        
+                        <form id="withdraw-form" class="operation-form">
+                            <div class="form-group">
+                                <label for="withdraw-amount">Сумма для снятия</label>
+                                <input type="number" id="withdraw-amount" placeholder="1000" min="1" step="0.01" required>
+                            </div>
+                            
+                            <div class="quick-amounts">
+                                <button type="button" class="btn btn-outline" onclick="setAmount(500)">500 ₽</button>
+                                <button type="button" class="btn btn-outline" onclick="setAmount(1000)">1000 ₽</button>
+                                <button type="button" class="btn btn-outline" onclick="setAmount(2000)">2000 ₽</button>
+                                <button type="button" class="btn btn-outline" onclick="setAmount(5000)">5000 ₽</button>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-money-bill-wave"></i>
+                                Снять наличные
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="deposit-screen" class="screen">
+                <div class="operation-container">
+                    <div class="operation-card">
+                        <div class="operation-header">
+                            <h2>Пополнение счета</h2>
+                            <button class="btn btn-ghost" onclick="showMainMenu()">
+                                <i class="fas fa-arrow-left"></i>
+                                Назад
+                            </button>
+                        </div>
+                        
+                        <form id="deposit-form" class="operation-form">
+                            <div class="form-group">
+                                <label for="deposit-amount">Сумма для пополнения</label>
+                                <input type="number" id="deposit-amount" placeholder="1000" min="1" step="0.01" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-plus-circle"></i>
+                                Пополнить счет
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="transfer-screen" class="screen">
+                <div class="operation-container">
+                    <div class="operation-card">
+                        <div class="operation-header">
+                            <h2>Перевод денег</h2>
+                            <button class="btn btn-ghost" onclick="showMainMenu()">
+                                <i class="fas fa-arrow-left"></i>
+                                Назад
+                            </button>
+                        </div>
+                        
+                        <form id="transfer-form" class="operation-form">
+                            <div class="form-group">
+                                <label for="transfer-account">Номер счета получателя</label>
+                                <input type="text" id="transfer-account" placeholder="40817810759630275318" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transfer-amount">Сумма перевода</label>
+                                <input type="number" id="transfer-amount" placeholder="1000" min="1" step="0.01" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-exchange-alt"></i>
+                                Перевести деньги
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Обработка запроса...</p>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="notification">
+            <div class="notification-content">
+                <i class="notification-icon"></i>
+                <span class="notification-message"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
