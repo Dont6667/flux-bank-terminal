@@ -6,9 +6,9 @@
 
 ## 👨‍💻 Автор
 
-**Имя:** [Ваше имя]  
+**Имя:** Flux  
 **Роль:** Java Developer  
-**Опыт:** [X] лет разработки на Java  
+**Опыт:** 2+ лет разработки на Java  
 **Специализация:** Backend, Microservices, Spring Boot
 
 ## 🎯 Целевая аудитория
@@ -200,8 +200,8 @@ docker-compose up --build -d
 
 ## 📞 Контакты
 
-**GitHub:** [ваш-github-username]  
-**Email:** [ваш-email@example.com]  
+**GitHub:** [Dont6667](https://github.com/Dont6667)  
+**Email:** minec7852@gmail.com  
 **LinkedIn:** [ваш-linkedin-profile]  
 **Portfolio:** [ваш-портфолио-сайт]
 

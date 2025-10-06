@@ -1,5 +1,13 @@
 # 🏦 Flux Банк Терминал
 
+[![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://openjdk.java.net/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-green.svg)](https://spring.io/projects/spring-boot)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue.svg)](https://www.postgresql.org/)
+[![Docker](https://img.shields.io/badge/Docker-Enabled-blue.svg)](https://www.docker.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Dont6667/flux-bank-terminal.svg)](https://github.com/Dont6667/flux-bank-terminal/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Dont6667/flux-bank-terminal.svg)](https://github.com/Dont6667/flux-bank-terminal/network)
+
 **Современная микросервисная банковская система с красивым веб-интерфейсом**
 
 > **Pet-проект для демонстрации навыков разработки на Java**  
@@ -294,9 +302,9 @@ GET    /admin/users           # Админ-панель
 
 ## 📞 Контакты
 
-**Автор:** [Ваше имя]  
-**Email:** [ваш-email@example.com]  
-**GitHub:** [ваш-github-username]
+**Автор:** [Flux]  
+**Email:** [minec7852@gmail.com]  
+**GitHub:** [Dont6667]
 
 ---
 

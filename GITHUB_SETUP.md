@@ -81,7 +81,7 @@ git commit -m "Initial commit: Flux Банк Терминал - микросер
 
 ```bash
 # Добавление remote origin
-git remote add origin https://github.com/YOUR_USERNAME/flux-bank-terminal.git
+git remote add origin https://github.com/Dont6667/flux-bank-terminal.git
 
 # Создание основной ветки
 git branch -M main
@@ -227,8 +227,8 @@ EOF
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue.svg)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/Docker-Enabled-blue.svg)](https://www.docker.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/YOUR_USERNAME/flux-bank-terminal.svg)](https://github.com/YOUR_USERNAME/flux-bank-terminal/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/YOUR_USERNAME/flux-bank-terminal.svg)](https://github.com/YOUR_USERNAME/flux-bank-terminal/network)
+[![GitHub stars](https://img.shields.io/github/stars/Dont6667/flux-bank-terminal.svg)](https://github.com/Dont6667/flux-bank-terminal/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Dont6667/flux-bank-terminal.svg)](https://github.com/Dont6667/flux-bank-terminal/network)
 
 **Современная микросервисная банковская система с красивым веб-интерфейсом**
 ```
